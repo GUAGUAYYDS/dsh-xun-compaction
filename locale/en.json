@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Xun's context tide",
+    "description": "Automatic context compaction that only engages on card-play turns of the standard preset. Other turns keep DSH's stock compaction policy. On a card-play turn it condenses older history into a structured ledger once measured context passes the threshold (200k tokens by default), keeping a recent verbatim tail of about 15k tokens, and logs to tmp/xun-compaction/ledger.jsonl in the session directory. Applies to new sessions; disable the bundle to roll back."
+  }
+}

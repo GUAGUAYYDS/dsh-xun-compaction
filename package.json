@@ -4,6 +4,21 @@
   "private": true,
   "description": "汛的上下文潮汐：只在打牌回合自动压上下文，把旧段压成结构化底账，平时保持 DSH 默认压缩。",
   "license": "MIT",
+  "homepage": "https://github.com/GUAGUAYYDS/dsh-xun-compaction#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GUAGUAYYDS/dsh-xun-compaction.git"
+  },
+  "bugs": {
+    "url": "https://github.com/GUAGUAYYDS/dsh-xun-compaction/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh-bundle",
+    "context-compaction",
+    "slay-the-spire-2"
+  ],
   "type": "module",
   "exports": {
     ".": "./index.js",

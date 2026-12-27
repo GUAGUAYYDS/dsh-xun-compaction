@@ -2,7 +2,7 @@
 
 A context-compaction policy for DeepSeek Harness (DSH) that comes in with the tide — **only on card-play turns** — and leaves ordinary turns on the stock DSH path.
 
-Built for DSH `0.3.0-rc.4`. Version `0.2.0`. Experimental.
+Built for DSH `0.3.0-rc.4` and `0.3.0-rc.5`. Version `0.2.1`. Experimental.
 
 > **TL;DR** — On a card-play turn, once measured context passes an absolute token threshold (200k by default), this bundle replaces an older span with a structured "ledger" summary and keeps a recent verbatim tail (~15k tokens). The next ordinary turn automatically returns to DSH's stock compaction policy.
 
@@ -22,7 +22,7 @@ The name is *Xun's Context Tide* (汛的上下文潮汐). Xun is the companion t
 
 ## Requirements
 
-- DeepSeek Harness Desktop with the `standard` agent preset, developed and tested against **`0.3.0-rc.4`**.
+- DeepSeek Harness Desktop with the `standard` agent preset. Originally developed and tested against **`0.3.0-rc.4`**; `0.2.1` also loads on `0.3.0-rc.5` (the compaction APIs this bundle uses are the same in both).
 - The hook points this bundle overrides are DSH internals. A DSH upgrade may break it; see [Maintenance](#maintenance).
 
 This is not a general-purpose summarizer. It does one thing: selectively change compaction on card-play turns.
@@ -156,7 +156,7 @@ The builder also accepts temporary tuning env vars: `XUN_TIDE_TRIGGER_TOKENS`, `
 
 Compatibility notes:
 
-- `index.js` subclasses `@deepseek-ai/dsh-compaction-basic` and relies on its protected `summarize` hook, `answeredRoute`, and the stock durable compaction transaction. It is pinned to DSH `0.3.0-rc.4` in `peerDependencies` on purpose.
+- `index.js` subclasses `@deepseek-ai/dsh-compaction-basic` and relies on its protected `summarize` hook, `answeredRoute`, and the stock durable compaction transaction. `package.json` declares `engines.dsh: ^0.3.0-rc.4` (and the `@deepseek-ai/dsh-*` peer ranges match `0.3.0-rc.4` and `0.3.0-rc.5`). It still reaches into DSH internals, so check this declaration again after any later DSH upgrade.
 - Heuristic detection only sees what the session log contains. If your client names the game tool differently, extend `CARD_ARG_PATTERNS` / `EXEC_TOOL_PATTERN` in `lib/core.mjs`.
 - No lightweight "drop old reasoning only" layer is implemented; compaction now is a span → ledger replacement.
 - This repository contains no model, API key, or game bridge. You need your own DSH setup and whatever game/MCP bridge you use.
@@ -189,3 +189,7 @@ tools/build-preset-patch.mjs  regenerate cordis.patch.yml from the installed DSH
 ## License
 
 [MIT](LICENSE).
+
+## Changelog
+
+- `0.2.1` — Fix the DSH compatibility declaration for `0.3.0-rc.5`: the code is unchanged from 0.2.0, but the old exact `0.3.0-rc.4` peer pins made the plugin manager show `incompatible-version` on rc.5. Added `engines.dsh: ^0.3.0-rc.4` and widened the peer ranges. Offline tests still 10/10.
